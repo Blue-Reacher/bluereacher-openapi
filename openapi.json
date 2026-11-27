@@ -3257,7 +3257,7 @@
     "call.missed": {
       "post": {
         "summary": "An incoming call ended with nobody taking it",
-        "description": "Terminal for an incoming call that was never answered. `missed_reason` is `no_answer`, `voicemail`, `declined` (dashboard or API), or `silenced` (macOS Focus or screen sharing kept it from ringing). Answered incoming calls end with `call.completed` instead; both carry `direction: inbound`.",
+        "description": "Terminal for an incoming call that was never answered. `missed_reason` is `no_answer`, `voicemail`, `declined` (dashboard or API), or `silenced` (the line's notifications were silenced, so it did not ring). Answered incoming calls end with `call.completed` instead; both carry `direction: inbound`.",
         "requestBody": {
           "content": {
             "application/json": {
