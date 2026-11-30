@@ -1,6 +1,6 @@
-# Blue Reacher OpenAPI
+# Blue Reacher OpenAPI: iMessage API with webhooks for AI agents
 
-The public OpenAPI specification for the [Blue Reacher](https://bluereacher.com) API: send blue-bubble iMessage from your CRM, your app, or an AI agent over one REST API, with RCS and SMS fallback.
+The public OpenAPI 3.1 spec for the iMessage API of [Blue Reacher](https://bluereacher.com), the iMessage platform for sales teams and AI agents. It describes every route an app or AI agent calls to send iMessage over a dedicated line, and the webhook events it receives when a contact replies.
 
 - Browsable reference: https://blue-reacher.github.io/bluereacher-openapi/
 - Full documentation: https://docs.bluereacher.com
@@ -19,6 +19,10 @@ curl https://api.bluereacher.com/v1/messages \
   -H "Content-Type: application/json" \
   -d '{ "to": "+15551234567", "text": "Hey Sam, want me to send that quote over?" }'
 ```
+
+## Webhook events
+
+The spec's `webhooks` section lists the events Blue Reacher can post to your endpoint, so an agent hears about a reply without polling. They include `message.received`, `reaction.received`, `contact.created`, `contact.opted_out` and `contact.resubscribed`. The full list and payloads are in `openapi.json`.
 
 ## Generate a client
 
